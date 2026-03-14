@@ -1,0 +1,53 @@
+# ============================
+# DEPENDENCIAS Y NODE
+# ============================
+node_modules/
+.pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ============================
+# ENTORNOS (CRÍTICO)
+# ============================
+.env
+.env.*
+!.env.example
+!.env.template
+
+# ============================
+# FRONTEND (NEXT.JS)
+# ============================
+.next/
+out/
+build/
+
+# ============================
+# BACKEND (MEDUSAJS)
+# ============================
+dist/
+uploads/
+.cache/
+
+# ============================
+# INFRAESTRUCTURA (DOCKER / DB)
+# ============================
+/infrastructure/odoo/postgres_data/
+/infrastructure/odoo/odoo_data/
+/infrastructure/odoo/odoo_config/
+# Credenciales del túnel de Cloudflare
+/infrastructure/cloudflare/*.json
+/infrastructure/cloudflare/*.pem
+
+# ============================
+# IDE Y SISTEMA OPERATIVO
+# ============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ============================
+# LOGS GENERALES DEL PROYECTO
+# ============================
+*.log

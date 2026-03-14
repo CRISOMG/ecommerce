@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: ecommerce-tunnel
+    restart: unless-stopped
+    # Usamos modo host para que el contenedor pueda llegar sin problemas 
+    # a localhost:3000, localhost:9000 y localhost:8069 en tu máquina (WSL).
+    network_mode: "host" 
+    volumes:
+      # Montamos la carpeta actual donde vivirá el config.yml y el archivo de credenciales (.json)
+      - ./:/etc/cloudflared
+    command: tunnel --config /etc/cloudflared/config.yml run ecommerce-tunnel

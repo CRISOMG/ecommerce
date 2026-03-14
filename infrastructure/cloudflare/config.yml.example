@@ -1,0 +1,14 @@
+# ¡ATENCIÓN!: Reemplazar <TUNNEL-UUID> con el ID real del túnel creado
+tunnel: <TUNNEL-UUID>
+credentials-file: /etc/cloudflared/<TUNNEL-UUID>.json
+originCertPath: /etc/cloudflared/cert.pem
+# Enrutamiento de subdominios a tus puertos locales:
+ingress:
+  - hostname: shop.yourfocus.io
+    service: http://localhost:3000
+  - hostname: admin.yourfocus.io
+    service: http://localhost:9000
+  - hostname: erp.yourfocus.io
+    service: http://localhost:8069
+  # Regla final por si ninguna coincide:
+  - service: http_status:404
